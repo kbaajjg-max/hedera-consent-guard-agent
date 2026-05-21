@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hedera-consent-guard-agent"
+version = "0.1.0"
+description = "A human-in-the-loop Hedera Agent Kit safety wrapper for Week 1 Hedera AI Agent Bounty."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "hedera-agent-kit>=3.4.2",
+  "python-dotenv>=1.0.1"
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0.0"
+]
+
+[project.scripts]
+hedera-consent-guard = "hedera_consent_guard.cli:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
